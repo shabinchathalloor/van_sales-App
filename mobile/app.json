@@ -64,16 +64,10 @@
       ]
     ],
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "f80747f2-c806-436d-874a-376c788b7ff8"
-      }
+      "router": {}
     },
     "runtimeVersion": {
       "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/f80747f2-c806-436d-874a-376c788b7ff8"
     },
     "backgroundColor": "#FFFFFF"
   }

@@ -320,6 +320,8 @@ Needs no local toolchain, but does need an Expo account:
 ```bash
 cd mobile
 npx eas login
+npx eas init               # once: links the app to your Expo project
+npx eas update:configure   # once: adds the over-the-air update URL
 npx eas build --platform android --profile preview
 ```
 
