@@ -109,7 +109,7 @@ avdmanager create avd -n vansales -k "system-images;android-36;google_apis;arm64
 emulator -avd vansales -no-window -gpu swiftshader_indirect &
 adb wait-for-device
 adb install -r android/app/build/outputs/apk/release/app-release.apk
-adb shell am start -n ae.gulfpantry.vansales/.MainActivity
+adb shell am start -n com.emeron.emvan/.MainActivity
 adb exec-out screencap -p > shot.png
 ```
 

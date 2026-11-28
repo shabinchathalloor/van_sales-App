@@ -2,7 +2,7 @@
   "expo": {
     "name": "emvan",
     "slug": "van-sales",
-    "scheme": "vansales",
+    "scheme": "emvan",
     "version": "0.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,14 +10,14 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "ae.gulfpantry.vansales",
+      "bundleIdentifier": "com.emeron.emvan",
       "infoPlist": {
         "NSCameraUsageDescription": "Scanning barcodes is how items are added to an invoice and confirmed on delivery.",
         "NSLocationWhenInUseUsageDescription": "Invoices and collections are stamped with where they were raised, so a sale can be traced back to a stop."
       }
     },
     "android": {
-      "package": "ae.gulfpantry.vansales",
+      "package": "com.emeron.emvan",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",

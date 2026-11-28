@@ -35,7 +35,7 @@ if [ ! -f "${KEYSTORE}" ]; then
     -alias "${ALIAS}" \
     -keyalg RSA -keysize 2048 -validity 10000 \
     -storepass "${PASSWORD}" -keypass "${PASSWORD}" \
-    -dname "CN=Van Sales, OU=Field Operations, O=Van Sales, L=Dubai, C=AE"
+    -dname "CN=emvan, OU=Field Operations, O=Emeron Infospace, L=Dubai, C=AE"
 
   chmod 600 "${KEYSTORE}"
 
