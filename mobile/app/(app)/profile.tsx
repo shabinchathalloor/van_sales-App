@@ -480,12 +480,12 @@ export default function ProfileScreen() {
                     />
                     <View style={{ flex: 1 }}>
                       <Text style={s.aboutTitle}>emvan</Text>
-                      <Text style={s.aboutBy}>by Yasir Shaikh</Text>
+                      <Text style={s.aboutBy}>by Emeron Infospace</Text>
                       <Text
                         style={s.aboutLink}
-                        onPress={() => Linking.openURL('mailto:erp.yasirshaikh@gmail.com')}
+                        onPress={() => Linking.openURL('mailto:info@emeroninfospace.com')}
                       >
-                        erp.yasirshaikh@gmail.com
+                        info@emeroninfospace.com
                       </Text>
                     </View>
                     <Mono size={12} color={colors.faint} weight="500">
