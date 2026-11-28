@@ -8,7 +8,7 @@
 		the cashier will count.
 	-->
 	<div>
-		<PageHeader title="Van Sales" :subtitle="headerSubtitle">
+		<PageHeader title="emvan" :subtitle="headerSubtitle">
 			<template #right>
 				<button
 					type="button"

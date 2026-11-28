@@ -23,13 +23,13 @@ export default defineConfig({
 			injectRegister: "auto",
 			manifest: {
 				display: "standalone",
-				name: "Van Sales",
-				short_name: "Van Sales",
+				name: "emvan",
+				short_name: "emvan",
 				start_url: "/van_sales",
 				description:
 					"Mobile field operations for ERPNext: van sales, pre-sales, logistics and picking.",
-				theme_color: "#101828",
-				background_color: "#000104",
+				theme_color: "#0D3B8C",
+				background_color: "#FFFFFF",
 				orientation: "portrait",
 				icons: [
 					{

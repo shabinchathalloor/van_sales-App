@@ -60,4 +60,16 @@
 	.safe-bottom {
 		padding-bottom: env(safe-area-inset-bottom);
 	}
+
+	/* The emvan wordmark has a navy "em" that disappears on a dark surface, so
+	   the brand kit's white version stands in when the theme is dark. */
+	.brand-on-dark {
+		display: none;
+	}
+	[data-theme="dark"] .brand-on-light {
+		display: none;
+	}
+	[data-theme="dark"] .brand-on-dark {
+		display: block;
+	}
 }

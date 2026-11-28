@@ -1,6 +1,6 @@
-# Van Sales
+# emvan
 
-By **Yasir Shaikh** — erp.yasirshaikh@gmail.com
+emvan by Emeron Infospace, based on Van Sales by **Yasir Shaikh** — erp.yasirshaikh@gmail.com
 
 Mobile field operations for ERPNext: van sales, pre-sales, logistics, picking
 and management, in one app whose screens are decided by the signed-in user's
@@ -118,12 +118,22 @@ against `10.0.2.2:8000`, which is the host as seen from inside it.
 
 ## Branding
 
-`mobile/assets/logo-source.png` is the master artwork. The icon set is
-derived from it: the Android adaptive foreground insets the badge to the
-central 66%, because a launcher mask crops everything outside that and
-would otherwise cut off the SALES APP banner. The adaptive background is
-flat `#000104`, sampled from the artwork's own edge, so the inset square
-leaves no visible seam.
+The app is branded **emvan**. The brand kit lives in `docs/brand/` (SVG
+sources plus PNG exports) and everything in the app is derived from it:
+
+| Where | From the kit |
+| --- | --- |
+| Launcher, PWA and store icons (`mobile/assets/icon.png`, `van_sales/public/manifest/`) | `emvan-app-icon`, flattened onto white |
+| Sign-in wordmark (`frontend/src/assets/logo.png`, `mobile/assets/logo.png`) | `emvan-logo`; `emvan-logo-white` in dark mode |
+| Small mark in About and splash (`frontend/src/assets/icon.png`, `mobile/assets/brand-icon.png`, `mobile/assets/splash-icon.png`) | `emvan-icon` |
+| Android adaptive icon | `emvan-icon` inside the central 58%, on white |
+
+Colours: navy `#0B1B3A`, blue `#1E88E5`, deep blue `#0D3B8C` (theme colour),
+pale blue `#BFE3FF`.
+
+Only what the user sees was renamed. The Frappe app, its module, doctypes
+and roles keep their `van_sales` / "Van Sales …" names, because renaming
+those would break installed sites.
 
 ## Design decisions worth knowing
 

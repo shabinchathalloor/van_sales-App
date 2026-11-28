@@ -231,7 +231,7 @@ export async function tokenLogin(site, usr, pwd) {
 	const response = await fetch(`${normalised}/api/method/van_sales.api.auth.login`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json", Accept: "application/json" },
-		body: JSON.stringify({ usr: usr.trim(), pwd, device_name: "Van Sales app" }),
+		body: JSON.stringify({ usr: usr.trim(), pwd, device_name: "emvan app" }),
 	}).catch(() => {
 		throw new ApiError("No connection to the server.", { offline: true })
 	})

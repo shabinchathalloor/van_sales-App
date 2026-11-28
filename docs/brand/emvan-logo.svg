@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 324 112" width="648" height="224"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E88E5"/><stop offset="1" stop-color="#0D3B8C"/></linearGradient></defs>
+<path d="M14 26 Q14 12 28 12 H70 Q78 12 83 18 L100 40 Q104 45 104 52 V84 Q104 94 94 94 H24 Q14 94 14 84 Z" fill="url(#g)"/>
+<path d="M76 22 L92 44 H76 Z" fill="#BFE3FF" stroke="#BFE3FF" stroke-width="4" stroke-linejoin="round"/>
+<path d="M36 32 H62 M36 53 H56 M36 74 H62 M36 32 V74" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="34" cy="96" r="10" fill="#0B1B3A"/><circle cx="34" cy="96" r="4" fill="#fff"/>
+<circle cx="86" cy="96" r="10" fill="#0B1B3A"/><circle cx="86" cy="96" r="4" fill="#fff"/>
+<text x="122" y="78" font-family="Poppins, Montserrat, 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1"><tspan fill="#0B1B3A">em</tspan><tspan fill="#1E88E5">van</tspan></text></svg>

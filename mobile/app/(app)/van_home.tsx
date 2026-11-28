@@ -71,7 +71,7 @@ export default function VanHome() {
   return (
     <View style={{ flex: 1 }}>
       <Header
-        title="Van Sales"
+        title="emvan"
         subtitle={
           van
             ? `${bootstrap?.user.full_name} · ${van.vehicle ?? van.warehouse_name}`

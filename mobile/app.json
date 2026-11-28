@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Van Sales",
+    "name": "emvan",
     "slug": "van-sales",
     "scheme": "vansales",
     "version": "0.5.0",
@@ -19,7 +19,7 @@
     "android": {
       "package": "ae.gulfpantry.vansales",
       "adaptiveIcon": {
-        "backgroundColor": "#000104",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -75,6 +75,6 @@
     "updates": {
       "url": "https://u.expo.dev/f80747f2-c806-436d-874a-376c788b7ff8"
     },
-    "backgroundColor": "#000104"
+    "backgroundColor": "#FFFFFF"
   }
 }

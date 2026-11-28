@@ -9,7 +9,8 @@
 	-->
 	<div class="flex min-h-full flex-col bg-surface-gray-1 px-5">
 		<div class="safe-top mx-auto flex w-full max-w-sm flex-1 flex-col gap-4 pb-8 pt-12">
-			<img :src="logo" alt="" class="mx-auto h-20 w-20 object-contain" />
+			<img :src="logo" alt="emvan" class="brand-on-light mx-auto h-16 w-auto object-contain" />
+			<img :src="logoWhite" alt="emvan" class="brand-on-dark mx-auto h-16 w-auto object-contain" />
 
 			<div>
 				<h1 class="text-2xl font-semibold text-ink-gray-9">Sign in</h1>
@@ -102,6 +103,7 @@ import { computed, ref } from "vue"
 import { useRouter } from "vue-router"
 
 import logo from "../assets/logo.png"
+import logoWhite from "../assets/logo-white.png"
 import { ApiError, isSameOrigin } from "../data/request"
 import { session, signIn } from "../data/session"
 

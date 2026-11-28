@@ -272,7 +272,7 @@
 					>
 						<img :src="logo" alt="" class="h-10 w-10 object-contain" />
 						<div class="min-w-0 flex-1">
-							<p class="text-[14.5px] font-semibold text-ink-gray-8">Van Sales</p>
+							<p class="text-[14.5px] font-semibold text-ink-gray-8">emvan</p>
 							<p class="text-xs text-ink-gray-6">by Yasir Shaikh</p>
 							<a
 								href="mailto:erp.yasirshaikh@gmail.com"
@@ -361,7 +361,7 @@ import MoneyPanel from "../components/MoneyPanel.vue"
 import PageHeader from "../components/PageHeader.vue"
 import ProfileField from "../components/ProfileField.vue"
 import ScreenBody from "../components/ScreenBody.vue"
-import logo from "../assets/logo.png"
+import logo from "../assets/icon.png"
 import { api } from "../data/api"
 import { shortDate } from "../data/format"
 import { ApiError, storedToken } from "../data/request"

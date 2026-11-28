@@ -191,7 +191,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#101828' },
   scroll: { paddingHorizontal: 22, gap: space.md, flexGrow: 1 },
-  logo: { width: 96, height: 96, alignSelf: 'center' },
+  logo: { width: 208, height: 72, alignSelf: 'center' },
   title: { fontSize: 26, fontWeight: '600', color: '#fff', letterSpacing: -0.5, marginTop: space.md },
   subtitle: { fontSize: 13.5, color: 'rgba(255,255,255,0.55)', marginTop: -space.sm },
   form: { gap: space.md, marginTop: space.sm },

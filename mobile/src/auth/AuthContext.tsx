@@ -146,7 +146,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!site) throw new ApiError('Enter the site address first.');
 
     const result = await loginRequest(site, usr.trim(), pwd, {
-      name: 'Van Sales app',
+      name: 'emvan app',
     });
 
     const creds: Credentials = {

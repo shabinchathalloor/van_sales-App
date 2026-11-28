@@ -474,12 +474,12 @@ export default function ProfileScreen() {
                 <Card style={s.meta}>
                   <Row style={{ alignItems: 'center', gap: space.md }}>
                     <Image
-                      source={require('../../assets/logo.png')}
+                      source={require('../../assets/brand-icon.png')}
                       style={s.aboutLogo}
                       resizeMode="contain"
                     />
                     <View style={{ flex: 1 }}>
-                      <Text style={s.aboutTitle}>Van Sales</Text>
+                      <Text style={s.aboutTitle}>emvan</Text>
                       <Text style={s.aboutBy}>by Yasir Shaikh</Text>
                       <Text
                         style={s.aboutLink}
