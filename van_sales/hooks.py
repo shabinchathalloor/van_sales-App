@@ -1,6 +1,6 @@
 app_name = "van_sales"
 app_title = "emvan"
-app_publisher = "Yasir Shaikh"
+app_publisher = "Emeron Infospace"
 app_description = "Mobile field operations for ERPNext: van sales, pre-sales, logistics, picking and management."
 app_email = "erp.yasirshaikh@gmail.com"
 app_license = "mit"
