@@ -80,6 +80,51 @@ export async function captureGeo(enabled: boolean): Promise<Geo | null> {
   }
 }
 
+/**
+ * Where the rep is standing right now, for a check-in or check-out, as the
+ * GeoJSON string a Frappe Geolocation field stores.
+ *
+ * Unlike `captureGeo` this may ask for permission and wait for a live fix:
+ * the rep has just tapped "Check in" at the shop door, so there is no sale
+ * waiting behind the dialog. It still never blocks the visit -- no fix in
+ * eight seconds falls back to the last known position, then to none.
+ */
+export async function visitLocation(): Promise<string | null> {
+  try {
+    let { granted, canAskAgain } = await Location.getForegroundPermissionsAsync();
+    if (!granted && canAskAgain) {
+      granted = (await Location.requestForegroundPermissionsAsync()).granted;
+    }
+    if (!granted) return null;
+
+    const live = Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.High,
+    }).catch(() => null);
+    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000));
+
+    const position =
+      (await Promise.race([live, timeout])) ??
+      (await Location.getLastKnownPositionAsync({ maxAge: 15 * 60 * 1000 }));
+    if (!position) return null;
+
+    return JSON.stringify({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: 'Point',
+            coordinates: [position.coords.longitude, position.coords.latitude],
+          },
+        },
+      ],
+    });
+  } catch {
+    return null;
+  }
+}
+
 /** ISO timestamp in the shape Frappe's Datetime field accepts. */
 export function capturedAt(): string {
   const d = new Date();

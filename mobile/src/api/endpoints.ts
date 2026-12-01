@@ -18,6 +18,20 @@ import type {
 
 const M = 'van_sales.api';
 
+/**
+ * Customer check-in lives in the Emeron `vansales` ERPNext app, not in
+ * van_sales: its Van Sales Checkin doctype, and the Sales Invoice validate
+ * hook that refuses an invoice from a Van Sales user who is not checked in.
+ */
+const CHECKIN = 'vansales.vansales.api';
+
+export interface OpenCheckin {
+  name: string;
+  customer: string;
+  customer_name: string;
+  checkin_time: string;
+}
+
 export const api = (cred: Credentials) => ({
   bootstrap: () => call<Bootstrap>(`${M}.session.bootstrap`, { credentials: cred }),
 
@@ -136,6 +150,35 @@ export const api = (cred: Credentials) => ({
     logout_other_devices?: 0 | 1;
   }) =>
     call<{ changed: boolean }>(`${M}.profile.change_password`, {
+      credentials: cred,
+      method: 'POST',
+      args,
+    }),
+
+  /** Today's check-in at this customer, or `not_applicable` without the Van Sales role. */
+  checkinStatus: (customer: string) =>
+    call<
+      | { status: 'checked_in'; name: string; checkin_time: string }
+      | { status: 'none' | 'not_applicable' }
+    >(`${CHECKIN}.get_van_sales_checkin_status`, { credentials: cred, args: { customer } }),
+
+  /** An open check-in at a different customer, which blocks a new one. */
+  checkinPending: (customer: string) =>
+    call<{ checked_in: boolean; pending_checkout: OpenCheckin | null }>(
+      `${CHECKIN}.check_customer_checkin`,
+      { credentials: cred, args: { customer } },
+    ),
+
+  /** `location` is a GeoJSON FeatureCollection string, as the doctype's Geolocation field stores. */
+  checkIn: (args: { customer: string; location?: string | null; remarks?: string }) =>
+    call<{ name: string; checkin_time: string }>(`${CHECKIN}.create_van_sales_checkin`, {
+      credentials: cred,
+      method: 'POST',
+      args,
+    }),
+
+  checkOut: (args: { checkin_name: string; location?: string | null }) =>
+    call<{ name: string; checkout_time: string }>(`${CHECKIN}.complete_van_sales_checkout`, {
       credentials: cred,
       method: 'POST',
       args,

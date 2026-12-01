@@ -21,6 +21,7 @@ import { ApiError } from '../../src/api/client';
 import type { CatalogItem, CustomerRow, Quote } from '../../src/api/types';
 import { useApi, useAuth } from '../../src/auth/AuthContext';
 import { useCart } from '../../src/state/cart';
+import { CheckinCard, useCheckin } from '../../src/ui/Checkin';
 import { Header } from '../../src/ui/Chrome';
 import { LinkField } from '../../src/ui/LinkField';
 import { Picker } from '../../src/ui/Picker';
@@ -47,6 +48,7 @@ export default function Invoice() {
   const [pricing, setPricing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [picking, setPicking] = useState<null | 'customer' | 'item'>(null);
+  const checkin = useCheckin(api, cart.customer?.name ?? '');
 
   const scanning = bootstrap?.policy.barcode_scanning ?? true;
   const manualSearch = bootstrap?.policy.manual_item_search ?? true;
@@ -86,7 +88,13 @@ export default function Invoice() {
     };
   }, [api, cart.customer, cart.lines, cart.toPayloadItems, van?.profile]);
 
-  const canContinue = !!cart.customer && cart.lines.length > 0 && !!quote && !pricing;
+  const canContinue =
+    !!cart.customer &&
+    cart.lines.length > 0 &&
+    !!quote &&
+    !pricing &&
+    !checkin.blocksInvoice &&
+    !checkin.busy;
 
   return (
     <View style={{ flex: 1 }}>
@@ -119,6 +127,10 @@ export default function Invoice() {
             </Text>
           )}
         </Card>
+
+        {!!cart.customer && (
+          <CheckinCard checkin={checkin} customerName={cart.customer.customer_name} />
+        )}
 
         {/* Items ----------------------------------------------------- */}
         <View style={s.itemsHead}>

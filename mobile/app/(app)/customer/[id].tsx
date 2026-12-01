@@ -13,6 +13,7 @@ import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native'
 import { useApi } from '../../../src/auth/AuthContext';
 import { useCart } from '../../../src/state/cart';
 import { useAsync } from '../../../src/state/useAsync';
+import { CheckinCard, useCheckin } from '../../../src/ui/Checkin';
 import { Header } from '../../../src/ui/Chrome';
 import { money, shortDate } from '../../../src/ui/format';
 import {
@@ -38,6 +39,7 @@ export default function CustomerDetail() {
 
   const snapshot = useAsync(() => api.customerSnapshot(customerId), [customerId]);
   const statement = useAsync(() => api.statement(customerId), [customerId]);
+  const checkin = useCheckin(api, customerId);
 
   const c = snapshot.data;
   const usedPct =
@@ -73,6 +75,7 @@ export default function CustomerDetail() {
             onRefresh={() => {
               snapshot.reload();
               statement.reload();
+              checkin.reload();
             }}
           />
         }
@@ -142,7 +145,13 @@ export default function CustomerDetail() {
               )}
             </Card>
 
-            <Button label="New invoice" onPress={startInvoice} />
+            <CheckinCard checkin={checkin} customerName={c.customer_name} />
+
+            <Button
+              label={checkin.blocksInvoice ? 'New invoice · check in first' : 'New invoice'}
+              disabled={checkin.blocksInvoice || !!checkin.busy}
+              onPress={startInvoice}
+            />
             <Row>
               <Button
                 label="Collect payment"
