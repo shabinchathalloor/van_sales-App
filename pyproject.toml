@@ -1,7 +1,7 @@
 [project]
 name = "van_sales"
 authors = [
-    { name = "Yasir Shaikh", email = "erp.yasirshaikh@gmail.com"}
+    { name = "Emeron Infospace", email = "info@emeroninfospace.com"}
 ]
 description = "Mobile field operations for ERPNext: van sales, pre-sales, logistics, picking and management."
 # v15 benches run Python 3.10/3.11. Pinning to the version this was written
