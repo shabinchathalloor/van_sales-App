@@ -9,6 +9,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 import type { CatalogItem, CustomerSnapshot } from '../api/types';
+import { unitPrice } from '../ui/format';
 
 export interface CartLine {
   item_code: string;
@@ -70,7 +71,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           item_code: item.item_code,
           item_name: item.item_name,
           uom: item.uom,
-          rate: item.rate,
+          rate: unitPrice(item),
           qty,
           van_qty: item.van_qty,
         },

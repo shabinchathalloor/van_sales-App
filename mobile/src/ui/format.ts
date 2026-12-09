@@ -45,3 +45,18 @@ export function daysOverdueLabel(days: number): string {
   if (!days || days <= 0) return 'Current';
   return `${days}d overdue`;
 }
+
+/**
+ * The price a catalog item sells at once pricing rules are applied. Without
+ * a matching rule it is the list price; that also covers an older van_sales
+ * server, which sent no rule price.
+ */
+export function unitPrice(item: {
+  rate: number;
+  net_rate?: number;
+  pricing_rules?: string | null;
+  discount_percentage?: number;
+}): number {
+  const ruled = !!item.pricing_rules || (item.discount_percentage ?? 0) > 0;
+  return ruled && item.net_rate != null ? item.net_rate : item.rate;
+}

@@ -25,7 +25,8 @@ import { CheckinCard, useCheckin } from '../../src/ui/Checkin';
 import { Header } from '../../src/ui/Chrome';
 import { LinkField } from '../../src/ui/LinkField';
 import { Picker } from '../../src/ui/Picker';
-import { money, qty as fmtQty } from '../../src/ui/format';
+import { money, qty as fmtQty, unitPrice } from '../../src/ui/format';
+import { Price } from '../../src/ui/Price';
 import {
   Banner,
   Button,
@@ -153,13 +154,23 @@ export default function Invoice() {
         ) : (
           cart.lines.map((line) => {
             const over = line.qty > line.van_qty;
+            // The server prices the real quantity, so a quantity-based
+            // pricing rule shows here once the quote is back.
+            const priced = quote?.items.find(
+              (row) => row.item_code === line.item_code && !row.is_free_item,
+            );
+            const rate = priced?.rate ?? line.rate;
+            const listRate = priced?.price_list_rate;
             return (
               <Card key={line.item_code}>
                 <View style={{ flexDirection: 'row', gap: space.sm + 2 }}>
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <Text style={s.name}>{line.item_name}</Text>
                     <Mono size={11.5} color={colors.faint} weight="500" style={{ marginTop: 3 }}>
-                      {line.item_code} · {line.uom} · {money(line.rate)}
+                      {line.item_code} · {line.uom} · {money(rate)}
+                      {!!listRate && listRate > rate + 0.004 && (
+                        <Text style={s.was}> {money(listRate)}</Text>
+                      )}
                     </Mono>
                   </View>
                   <Pressable
@@ -194,7 +205,9 @@ export default function Invoice() {
                   </View>
 
                   <View style={{ alignItems: 'flex-end' }}>
-                    <Mono size={17}>{money(line.rate * line.qty)}</Mono>
+                    <Mono size={17} color={listRate && listRate > rate + 0.004 ? colors.success : undefined}>
+                      {money(priced?.amount ?? rate * line.qty)}
+                    </Mono>
                     <Text style={[s.stock, { color: over ? colors.warning : colors.placeholder }]}>
                       {over ? 'over van stock' : `van ${fmtQty(line.van_qty)}`}
                     </Text>
@@ -204,6 +217,25 @@ export default function Invoice() {
             );
           })
         )}
+
+        {/* Lines a product-discount pricing rule adds. ERPNext adds them
+            again when the invoice posts; they are shown so the rep hands
+            them over. */}
+        {quote?.items
+          .filter((row) => row.is_free_item)
+          .map((row, i) => (
+            <Card key={`free-${row.item_code}-${i}`} style={s.free}>
+              <View style={{ flexDirection: 'row', gap: space.sm, alignItems: 'center' }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={s.name}>{row.item_name}</Text>
+                  <Mono size={11.5} color={colors.faint} weight="500" style={{ marginTop: 3 }}>
+                    {row.item_code} · {fmtQty(row.qty)} {row.uom}
+                  </Mono>
+                </View>
+                <Text style={s.freeTag}>FREE</Text>
+              </View>
+            </Card>
+          ))}
 
         {/* Adding a line. Scanning is the fast path when it is on, but
             there is always a way in that does not depend on it. */}
@@ -241,6 +273,16 @@ export default function Invoice() {
           {quote?.taxes.map((tax, i) => (
             <SummaryRow key={i} label={tax.description} value={money(tax.amount)} />
           ))}
+          {!!quote?.discount_amount && (
+            <SummaryRow
+              label={
+                quote.additional_discount_percentage
+                  ? `Invoice discount (${fmtQty(quote.additional_discount_percentage)}%)`
+                  : 'Invoice discount'
+              }
+              value={`−${money(quote.discount_amount)}`}
+            />
+          )}
 
           <View style={s.totalRow}>
             <Text style={s.totalLabel}>Total</Text>
@@ -355,7 +397,7 @@ export default function Invoice() {
               </Mono>
               <Stock qty={item.van_qty} uom={item.uom} />
             </View>
-            <Mono size={14}>{money(item.rate)}</Mono>
+            <Price rate={unitPrice(item)} listRate={item.rate} />
           </View>
         )}
       />
@@ -387,6 +429,9 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 const s = StyleSheet.create({
+  was: { color: colors.faint, textDecorationLine: 'line-through' },
+  free: { borderColor: colors.successBorder, backgroundColor: colors.successWash },
+  freeTag: { fontSize: 11, fontWeight: "800", letterSpacing: 0.8, color: colors.successInk },
   credit: { fontSize: 12, color: colors.muted, marginTop: space.sm },
   itemsHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   count: { fontSize: 12, color: colors.faint, fontWeight: '600' },

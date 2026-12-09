@@ -124,8 +124,13 @@ export interface CatalogItem {
   stock_uom: string;
   uom: string;
   conversion_factor: number;
+  /** List price, or the rate a "Rate" pricing rule set. */
   rate: number;
+  /** Unit price after pricing rules (discount, margin) for a quantity of one. */
   net_rate: number;
+  price_list_rate?: number;
+  discount_percentage?: number;
+  pricing_rules?: string | null;
   has_batch_no: 0 | 1;
   has_serial_no: 0 | 1;
   item_tax_template: string | null;
@@ -236,7 +241,15 @@ export interface Quote {
     uom: string;
     rate: number;
     amount: number;
+    price_list_rate?: number;
+    discount_percentage?: number;
+    /** A line a product-discount pricing rule added. */
+    is_free_item?: 0 | 1;
+    pricing_rules?: string | null;
   }[];
+  /** Invoice-level discount from an "Apply On: Transaction" pricing rule. */
+  discount_amount?: number;
+  additional_discount_percentage?: number;
   taxes: { description: string; rate: number; amount: number }[];
   credit: {
     limit: number;

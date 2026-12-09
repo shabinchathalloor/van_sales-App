@@ -18,7 +18,8 @@ import { useApi, useAuth } from '../../src/auth/AuthContext';
 import { useCart } from '../../src/state/cart';
 import { useAsync } from '../../src/state/useAsync';
 import { Header } from '../../src/ui/Chrome';
-import { money, qty as fmtQty } from '../../src/ui/format';
+import { money, qty as fmtQty, unitPrice } from '../../src/ui/format';
+import { Price } from '../../src/ui/Price';
 import {
   Banner,
   Card,
@@ -174,7 +175,7 @@ export default function Items() {
                         </View>
 
                         <View style={{ alignItems: 'flex-end', gap: 6 }}>
-                          <Mono size={16}>{money(item.rate)}</Mono>
+                          <Price size={16} rate={unitPrice(item)} listRate={item.rate} />
                           <View
                             style={[
                               s.add,

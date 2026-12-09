@@ -164,11 +164,24 @@ def _compose_invoice(payload: dict, profile):
 	_add_payments(doc, payload.get("payments") or [], profile)
 	apply_provenance(doc, payload)
 
-	# Pull in the tax template rows, rates, and totals.
+	# Pull in the tax template rows, rates, and totals. set_missing_values
+	# prices every line through get_item_details, so item-level pricing
+	# rules (rate, discount, margin, free items) land here.
 	doc.run_method("set_missing_values")
 	if profile.taxes_and_charges:
 		doc.run_method("set_taxes")
 	doc.run_method("calculate_taxes_and_totals")
+
+	# Rules that apply to the whole invoice (Apply On: Transaction) only run
+	# in validate, which a quote never reaches. Apply them here too, so the
+	# total the rep reads and collects is the total that will post.
+	if not doc.get("ignore_pricing_rule"):
+		from erpnext.accounts.doctype.pricing_rule.utils import (
+			apply_pricing_rule_on_transaction,
+		)
+
+		apply_pricing_rule_on_transaction(doc)
+		doc.run_method("calculate_taxes_and_totals")
 
 	return doc
 
@@ -263,6 +276,9 @@ def _totals(doc) -> dict:
 		"grand_total": flt(doc.grand_total),
 		"rounded_total": flt(doc.rounded_total) or flt(doc.grand_total),
 		"currency": doc.currency,
+		# Invoice-level discount, from a transaction pricing rule.
+		"discount_amount": flt(doc.discount_amount),
+		"additional_discount_percentage": flt(doc.additional_discount_percentage),
 		"items": [
 			{
 				"item_code": row.item_code,
@@ -271,6 +287,10 @@ def _totals(doc) -> dict:
 				"uom": row.uom,
 				"rate": flt(row.rate),
 				"amount": flt(row.amount),
+				"price_list_rate": flt(row.price_list_rate),
+				"discount_percentage": flt(row.discount_percentage),
+				"is_free_item": cint(row.is_free_item),
+				"pricing_rules": row.pricing_rules,
 			}
 			for row in doc.items
 		],

@@ -67,8 +67,10 @@ def _price_for(item_code: str, ctx: dict) -> dict:
 
 	return {
 		"rate": flt(details.get("price_list_rate")),
-		"net_rate": flt(details.get("rate")),
+		"price_list_rate": flt(details.get("price_list_rate")),
+		"net_rate": _rule_rate(details),
 		"discount_percentage": flt(details.get("discount_percentage")),
+		"pricing_rules": details.get("pricing_rules"),
 		"uom": details.get("uom"),
 		"conversion_factor": flt(details.get("conversion_factor")) or 1,
 		"item_tax_template": details.get("item_tax_template"),
@@ -77,6 +79,33 @@ def _price_for(item_code: str, ctx: dict) -> dict:
 		"has_batch_no": cint(details.get("has_batch_no")),
 		"has_serial_no": cint(details.get("has_serial_no")),
 	}
+
+
+def _rule_rate(details) -> float:
+	"""The unit price after the pricing rules that matched this lookup.
+
+	``get_item_details`` does not return the final rate. A "Rate" rule has
+	already replaced ``price_list_rate``, but a margin, a discount percentage
+	or a discount amount comes back as a separate field, to be applied the way
+	the invoice applies it: margin on the list price, then the discount.
+
+	Priced for a quantity of one: a rule with a minimum quantity only shows on
+	the invoice line, where the server prices the real quantity.
+	"""
+	rate = flt(details.get("price_list_rate"))
+
+	margin = flt(details.get("margin_rate_or_amount"))
+	if margin and details.get("margin_type") == "Percentage":
+		rate += rate * margin / 100
+	elif margin and details.get("margin_type") == "Amount":
+		rate += margin
+
+	if flt(details.get("discount_percentage")):
+		rate -= rate * flt(details.get("discount_percentage")) / 100
+	if flt(details.get("discount_amount")):
+		rate -= flt(details.get("discount_amount"))
+
+	return max(rate, 0.0)
 
 
 def _item_payload(item: dict, ctx: dict, matched_uom: str | None = None) -> dict:
@@ -94,6 +123,9 @@ def _item_payload(item: dict, ctx: dict, matched_uom: str | None = None) -> dict
 		"conversion_factor": price.get("conversion_factor", 1),
 		"rate": price.get("rate", 0.0),
 		"net_rate": price.get("net_rate", 0.0),
+		"price_list_rate": price.get("price_list_rate", 0.0),
+		"discount_percentage": price.get("discount_percentage", 0.0),
+		"pricing_rules": price.get("pricing_rules"),
 		"has_batch_no": price.get("has_batch_no", cint(item.get("has_batch_no"))),
 		"has_serial_no": price.get("has_serial_no", cint(item.get("has_serial_no"))),
 		"item_tax_template": price.get("item_tax_template"),

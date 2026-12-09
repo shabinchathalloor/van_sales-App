@@ -23,7 +23,7 @@ import { ApiError } from '../../src/api/client';
 import type { CatalogItem } from '../../src/api/types';
 import { useApi, useAuth } from '../../src/auth/AuthContext';
 import { useCart } from '../../src/state/cart';
-import { money, qty as fmtQty } from '../../src/ui/format';
+import { money, qty as fmtQty, unitPrice } from '../../src/ui/format';
 import { Button, Mono } from '../../src/ui/kit';
 import { colors, radius, space } from '../../src/ui/theme';
 
@@ -177,7 +177,7 @@ export default function Scan() {
             </Text>
             <Text style={s.hitName}>{hit.item_name}</Text>
             <Mono size={12} color="rgba(255,255,255,0.55)" weight="500" style={{ marginTop: 3 }}>
-              {hit.item_code} · {money(hit.rate)} / {hit.uom}
+              {hit.item_code} · {money(unitPrice(hit))} / {hit.uom}
             </Mono>
             {hit.van_qty <= 0 && (
               <Text style={s.hitWarn}>Not on this van — selling it will drive stock negative.</Text>
